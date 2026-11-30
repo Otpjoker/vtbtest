@@ -1457,9 +1457,21 @@ textarea.gv-in{min-height:80px;padding:12px}
                 if (o.title) sh.appendChild(mk('div', 'ui-title', o.title));
                 if (o.message) sh.appendChild(mk('div', 'ui-msg', o.message));
                 let done = false, field = null;
+                // Android : le clavier réduit le visual viewport, pas toujours le viewport CSS.
+                // Recale la bottom-sheet au-dessus du clavier (Chrome et WebView/Capacitor).
+                const vv = window.visualViewport;
+                const syncViewport = () => {
+                    if (!vv) return;
+                    bd.style.top = vv.offsetTop + 'px';
+                    bd.style.height = vv.height + 'px';
+                    bd.style.bottom = 'auto';
+                    sh.style.maxHeight = Math.max(180, Math.min(window.innerHeight * 0.9, vv.height * 0.88)) + 'px';
+                };
                 const finish = v => {
                     if (done) return; done = true;
                     document.removeEventListener('keydown', onKey, true);
+                    if (vv) { vv.removeEventListener('resize', syncViewport); vv.removeEventListener('scroll', syncViewport); }
+                    window.removeEventListener('resize', syncViewport);
                     bd.classList.remove('open'); setTimeout(() => bd.remove(), 200);
                     try { if (prevFocus && prevFocus.focus) prevFocus.focus({ preventScroll: true }); } catch (e) {}
                     resolve(v);
@@ -1489,6 +1501,9 @@ textarea.gv-in{min-height:80px;padding:12px}
                 };
                 document.addEventListener('keydown', onKey, true);
                 document.body.appendChild(bd);
+                syncViewport();
+                if (vv) { vv.addEventListener('resize', syncViewport); vv.addEventListener('scroll', syncViewport); }
+                window.addEventListener('resize', syncViewport);
                 requestAnimationFrame(() => bd.classList.add('open'));
                 // Confirmation : focus sur "Annuler" (choix sûr) ; saisie : focus sur le champ
                 setTimeout(() => { (field || cancel).focus({ preventScroll: true }); if (field) field.select(); }, 250);
