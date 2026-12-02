@@ -1,4 +1,4 @@
-        const VTB_VERSION = '1.1.16';
+        const VTB_VERSION = '1.1.17';
         const vtbCountLabel = (count, singular, plural) => `${count} ${count === 1 ? singular : plural}`;
         const vtbAgentsLabel = value => {
             const names = String(value || '').split(/\s*(?:,|;|\bet\b)\s*/i).filter(Boolean);
@@ -11,6 +11,9 @@
         // Le référentiel est fourni avec l'appli (data/referentiel.json, mis en cache par le service worker)
         // et recopié dans IndexedDB (object store "referentielStore") : voir applyEmbeddedReferentiel().
         // Usage 100% hors ligne dès la première ouverture réussie avec du réseau.
+        // EB directement rattaché à l'équipement (confirmé par l'adresse CODE_BA dans l'export Patrimoine).
+        // Les autres EB du même site restent identifiés comme rattachements de site.
+        const EB_DIRECT_BY_EQUIPMENT = { '1172': ['50867'] };
         let referentiel = [];
 
         let currentStep = 0; // 0 = Dashboard
@@ -125,9 +128,9 @@
         }
 
         // Construit une ligne EB identique pour les nouvelles visites et les visites restaurées.
-        function buildEBItem(value, dataId = '', checked = false, name = 'element_bati_lib') {
+        function buildEBItem(value, dataId = '', checked = false, name = 'element_bati_lib', isDirect = false) {
             const wrapper = document.createElement('label');
-            wrapper.className = 'eb-checkbox-item' + (name === 'element_ae_lib' ? ' ae-checkbox-item' : ' eb-building-item') + (checked ? ' is-checked' : '');
+            wrapper.className = 'eb-checkbox-item' + (name === 'element_ae_lib' ? ' ae-checkbox-item' : ' eb-building-item' + (isDirect ? ' is-direct' : ' is-site')) + (checked ? ' is-checked' : '');
             const cb = document.createElement('input');
             cb.type = 'checkbox'; cb.name = name; cb.value = value;
             cb.checked = !!checked;
@@ -357,8 +360,10 @@
             document.getElementById('f_element_bati_id').value = '';
             if(item.lib && item.ids) {
                 const libs = item.lib.split(';'), ids = item.ids.split(';');
+                const directIds = new Set(EB_DIRECT_BY_EQUIPMENT[String(item.code)] || []);
                 libs.forEach((libText, index) => {
-                    list.appendChild(buildEBItem(libText, ids[index] || '', false));
+                    const ebId = String(ids[index] || '');
+                    list.appendChild(buildEBItem(libText, ebId, false, 'element_bati_lib', directIds.has(ebId)));
                 });
             } else {
                 const empty = document.createElement('p');
