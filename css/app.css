@@ -729,3 +729,88 @@ textarea.gv-in{min-height:80px;padding:12px}
     cursor: pointer;
 }
 .eb-toggle-all[hidden] { display: none; }
+
+
+/* Informations générales : sélections EB / aires extérieures compactes et empilées */
+.info-grid > .selection-group {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+    min-width: 0;
+}
+.selection-group > label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+}
+.selection-group .eb-checkbox-list {
+    max-height: 210px;
+    padding: 4px;
+    gap: 3px;
+    border-radius: 9px;
+}
+.selection-group .eb-checkbox-item {
+    min-height: 42px;
+    padding: 5px 9px;
+    gap: 9px;
+    border-radius: 7px;
+}
+.selection-group .eb-checkbox-item input[type="checkbox"] {
+    width: 21px;
+    height: 21px;
+    flex-basis: 21px;
+}
+.selection-group .eb-item-content {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 1px;
+    min-width: 0;
+    width: 100%;
+}
+.selection-group .eb-item-title {
+    min-width: 0;
+    font-size: .9rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+.selection-group .eb-item-subtitle,
+.selection-group .eb-item-address {
+    grid-column: 2;
+    min-width: 0;
+    color: var(--text-muted);
+    font-size: .76rem;
+    line-height: 1.15;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+.selection-group .eb-code {
+    grid-row: 1 / span 2;
+    padding: 3px 6px;
+    font-size: .72rem;
+}
+.selection-group .ae-code {
+    grid-row: auto;
+    background: #E8F4ED;
+    color: #17643A;
+}
+.selection-group .ae-item-content {
+    grid-template-columns: auto minmax(0, 1fr);
+}
+.selection-group .eb-checkbox-item:has(input:checked) .eb-item-subtitle,
+.selection-group .eb-checkbox-item:has(input:checked) .eb-item-address {
+    color: #39466F;
+}
+#eb-list-controls {
+    margin-top: 3px;
+    min-height: 25px;
+}
+#eb-list-controls .eb-toggle-all {
+    padding: 2px 0;
+}
+@media (max-width: 600px) {
+    .info-grid > .selection-group { margin-bottom: 2px; }
+    .selection-group .eb-checkbox-list { max-height: 190px; }
+    .selection-group .eb-item-title { font-size: .86rem; }
+}
