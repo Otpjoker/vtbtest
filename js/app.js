@@ -1,4 +1,4 @@
-        const VTB_VERSION = '1.1.18';
+        const VTB_VERSION = '1.1.19';
         const vtbCountLabel = (count, singular, plural) => `${count} ${count === 1 ? singular : plural}`;
         const vtbAgentsLabel = value => {
             const names = String(value || '').split(/\s*(?:,|;|\bet\b)\s*/i).filter(Boolean);
@@ -361,9 +361,20 @@
             if(item.lib && item.ids) {
                 const libs = item.lib.split(';'), ids = item.ids.split(';');
                 const directIds = new Set(EB_DIRECT_BY_EQUIPMENT[String(item.code)] || []);
-                libs.forEach((libText, index) => {
-                    const ebId = String(ids[index] || '');
-                    list.appendChild(buildEBItem(libText, ebId, false, 'element_bati_lib', directIds.has(ebId)));
+                const ebItems = libs.map((libText, index) => ({
+                    label: libText,
+                    id: String(ids[index] || ''),
+                    originalIndex: index,
+                    order: (String(libText).match(/\bEB\s*0*(\d+)/i) || [])[1]
+                }));
+                ebItems.sort((a, b) => {
+                    if (a.order == null && b.order == null) return a.originalIndex - b.originalIndex;
+                    if (a.order == null) return 1;
+                    if (b.order == null) return -1;
+                    return Number(a.order) - Number(b.order) || a.originalIndex - b.originalIndex;
+                });
+                ebItems.forEach(({ label, id }) => {
+                    list.appendChild(buildEBItem(label, id, false, 'element_bati_lib', directIds.has(id)));
                 });
             } else {
                 const empty = document.createElement('p');
