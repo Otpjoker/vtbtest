@@ -1,4 +1,4 @@
-        const VTB_VERSION = '1.1.19';
+        const VTB_VERSION = '1.1.20';
         const vtbCountLabel = (count, singular, plural) => `${count} ${count === 1 ? singular : plural}`;
         const vtbAgentsLabel = value => {
             const names = String(value || '').split(/\s*(?:,|;|\bet\b)\s*/i).filter(Boolean);
@@ -13,7 +13,10 @@
         // Usage 100% hors ligne dès la première ouverture réussie avec du réseau.
         // EB directement rattaché à l'équipement (confirmé par l'adresse CODE_BA dans l'export Patrimoine).
         // Les autres EB du même site restent identifiés comme rattachements de site.
-        const EB_DIRECT_BY_EQUIPMENT = { '1172': ['50867'] };
+        const EB_DIRECT_BY_EQUIPMENT = {
+            '1129': ['127863', '127859', '127857', '50867'],
+            '1172': ['50867']
+        };
         let referentiel = [];
 
         let currentStep = 0; // 0 = Dashboard
