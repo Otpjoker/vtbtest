@@ -814,3 +814,47 @@ textarea.gv-in{min-height:80px;padding:12px}
     .selection-group .eb-checkbox-list { max-height: 190px; }
     .selection-group .eb-item-title { font-size: .86rem; }
 }
+
+
+/* Distinction des EB directement liés à l'équipement et des EB présents au niveau du site */
+.selection-group .eb-checkbox-item.is-direct {
+    border-left: 4px solid #2563eb;
+    background: #eff6ff;
+}
+.selection-group .eb-checkbox-item.is-direct .eb-code {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+.selection-group .eb-checkbox-item.is-site {
+    border-left: 4px solid #a1a1aa;
+    background: #f4f4f5;
+}
+.selection-group .eb-checkbox-item.is-site .eb-code {
+    background: #e4e4e7;
+    color: #52525b;
+}
+.selection-group .eb-checkbox-item.is-direct:has(input:checked) {
+    background: #dbeafe;
+    border-color: #2563eb;
+}
+.selection-group .eb-checkbox-item.is-site:has(input:checked) {
+    background: #e4e4e7;
+    border-color: #71717a;
+}
+.eb-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    padding: 6px 4px 2px;
+    color: var(--text-muted);
+    font-size: .76rem;
+}
+.eb-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.eb-legend-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+.eb-legend-dot.is-direct { background: #2563eb; }
+.eb-legend-dot.is-site { background: #a1a1aa; }
