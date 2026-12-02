@@ -6,7 +6,7 @@
  * Si tu AJOUTES un fichier à l'appli (nouveau .js, .css, image...), ajoute-le aussi dans PRECACHE.
  * Si tu SUPPRIMES un fichier, retire-le aussi de PRECACHE (sinon l'installation échoue).
  */
-const VERSION = 'vtb-1.1.15';
+const VERSION = 'vtb-1.1.16-test-patrimoine';
 
 // Fichiers vitaux : si UN seul manque, l'installation échoue et l'ancienne version reste active.
 const PRECACHE = [
@@ -21,12 +21,6 @@ const PRECACHE = [
   './vendor/jspdf-autotable.min.js',
   './vendor/pdf.min.js',
   './vendor/pdf.worker.min.js',
-  './assets/favicon.svg',
-  './assets/favicon-32.png',
-  './assets/apple-touch-icon.png',
-  './assets/icon-192.png',
-  './assets/icon-512.png',
-  './assets/icon-maskable-512.png',
   './data/referentiel.json'
 ];
 
