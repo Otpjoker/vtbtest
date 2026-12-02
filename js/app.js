@@ -376,7 +376,14 @@
                 aeList.replaceChildren();
                 if (item.ae_lib && item.ae_ids) {
                     const labels = item.ae_lib.split(';'), ids = item.ae_ids.split(';');
-                    labels.forEach((label, index) => aeList.appendChild(buildEBItem(label, ids[index] || '', false, 'element_ae_lib')));
+                    const seenAEs = new Set();
+                    labels.forEach((label, index) => {
+                        const aeId = String(ids[index] || '').trim();
+                        const key = aeId ? 'id:' + aeId : 'label:' + String(label).trim().toLowerCase();
+                        if (seenAEs.has(key)) return;
+                        seenAEs.add(key);
+                        aeList.appendChild(buildEBItem(label, aeId, false, 'element_ae_lib'));
+                    });
                 } else {
                     const p = document.createElement('p');
                     p.className = 'referentiel-empty';
