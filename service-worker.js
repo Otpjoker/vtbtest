@@ -6,7 +6,7 @@
  * Si tu AJOUTES un fichier à l'appli (nouveau .js, .css, image...), ajoute-le aussi dans PRECACHE.
  * Si tu SUPPRIMES un fichier, retire-le aussi de PRECACHE (sinon l'installation échoue).
  */
-const VERSION = 'vtb-1.1.20-test-patrimoine';
+const VERSION = 'vtb-1.1.21-test-patrimoine';
 
 // Fichiers vitaux : si UN seul manque, l'installation échoue et l'ancienne version reste active.
 const PRECACHE = [
