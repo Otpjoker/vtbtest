@@ -132,7 +132,10 @@
             cb.type = 'checkbox'; cb.name = name; cb.value = value;
             cb.checked = !!checked;
             if (dataId) cb.dataset.id = dataId;
-            cb.addEventListener('change', updateEBId);
+            cb.addEventListener('change', () => {
+                wrapper.classList.toggle('is-checked', cb.checked);
+                updateEBId();
+            });
             const text = document.createElement('span');
             const splitAt = String(value).indexOf(' - ');
             if (splitAt > 0) {
@@ -3979,6 +3982,8 @@
                 if(data) {
                     const form = document.getElementById("inspectionForm");
                     form.reset();
+                    const aeList = document.getElementById('f_aire_ext_list');
+                    if (aeList) aeList.replaceChildren();
 
                     if(data.fields['f_element_bati_innerHTML']) {
                         restoreEBOptions(data.fields['f_element_bati_innerHTML'], data.fields.element_bati_lib);
