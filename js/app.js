@@ -127,7 +127,7 @@
         // Construit une ligne EB identique pour les nouvelles visites et les visites restaurées.
         function buildEBItem(value, dataId = '', checked = false, name = 'element_bati_lib') {
             const wrapper = document.createElement('label');
-            wrapper.className = 'eb-checkbox-item' + (checked ? ' is-checked' : '');
+            wrapper.className = 'eb-checkbox-item' + (name === 'element_ae_lib' ? ' ae-checkbox-item' : ' eb-building-item') + (checked ? ' is-checked' : '');
             const cb = document.createElement('input');
             cb.type = 'checkbox'; cb.name = name; cb.value = value;
             cb.checked = !!checked;
@@ -136,22 +136,70 @@
                 wrapper.classList.toggle('is-checked', cb.checked);
                 updateEBId();
             });
-            const text = document.createElement('span');
-            const splitAt = String(value).indexOf(' - ');
-            if (splitAt > 0) {
-                const code = document.createElement('span');
-                code.className = 'eb-code';
-                code.textContent = String(value).slice(0, splitAt);
-                const label = document.createElement('span');
-                label.textContent = String(value).slice(splitAt + 3);
-                text.append(code, label);
+
+            const content = document.createElement('span');
+            content.className = 'eb-item-content';
+            const raw = String(value || '');
+
+            if (name === 'element_ae_lib') {
+                const split = raw.indexOf('>');
+                if (split > 0) {
+                    const code = document.createElement('span');
+                    code.className = 'eb-code ae-code';
+                    code.textContent = raw.slice(0, split).trim();
+                    const title = document.createElement('span');
+                    title.className = 'eb-item-title';
+                    title.textContent = raw.slice(split + 1).trim();
+                    content.append(code, title);
+                } else {
+                    content.textContent = raw;
+                }
             } else {
-                text.textContent = value;
+                const colon = raw.indexOf(':');
+                const slash = raw.lastIndexOf('/');
+                if (colon > 0) {
+                    const code = document.createElement('span');
+                    code.className = 'eb-code';
+                    code.textContent = raw.slice(0, colon).trim();
+
+                    const details = raw.slice(colon + 1, slash > colon ? slash : raw.length).trim();
+                    const address = slash > colon ? raw.slice(slash + 1).trim() : '';
+                    const dash = details.indexOf(' - ');
+                    const title = document.createElement('span');
+                    title.className = 'eb-item-title';
+                    title.textContent = dash > 0 ? details.slice(0, dash).trim() : details;
+                    content.append(code, title);
+
+                    if (dash > 0) {
+                        const sub = document.createElement('span');
+                        sub.className = 'eb-item-subtitle';
+                        sub.textContent = details.slice(dash + 3).trim();
+                        content.append(sub);
+                    }
+                    if (address) {
+                        const addr = document.createElement('span');
+                        addr.className = 'eb-item-address';
+                        addr.textContent = address;
+                        content.append(addr);
+                    }
+                } else {
+                    const splitAt = raw.indexOf(' - ');
+                    if (splitAt > 0) {
+                        const code = document.createElement('span');
+                        code.className = 'eb-code';
+                        code.textContent = raw.slice(0, splitAt);
+                        const title = document.createElement('span');
+                        title.className = 'eb-item-title';
+                        title.textContent = raw.slice(splitAt + 3);
+                        content.append(code, title);
+                    } else {
+                        content.textContent = raw;
+                    }
+                }
             }
-            wrapper.append(cb, text);
+            wrapper.append(cb, content);
             return wrapper;
         }
-
         function ensureEBControls() {
             const list = document.getElementById('f_element_bati_list');
             if (!list) return null;
