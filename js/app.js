@@ -1,4 +1,4 @@
-        const VTB_VERSION = '1.1.20';
+        const VTB_VERSION = '1.1.21';
         const vtbCountLabel = (count, singular, plural) => `${count} ${count === 1 ? singular : plural}`;
         const vtbAgentsLabel = value => {
             const names = String(value || '').split(/\s*(?:,|;|\bet\b)\s*/i).filter(Boolean);
@@ -11,12 +11,8 @@
         // Le référentiel est fourni avec l'appli (data/referentiel.json, mis en cache par le service worker)
         // et recopié dans IndexedDB (object store "referentielStore") : voir applyEmbeddedReferentiel().
         // Usage 100% hors ligne dès la première ouverture réussie avec du réseau.
-        // EB directement rattaché à l'équipement (confirmé par l'adresse CODE_BA dans l'export Patrimoine).
-        // Les autres EB du même site restent identifiés comme rattachements de site.
-        const EB_DIRECT_BY_EQUIPMENT = {
-            '1129': ['127863', '127859', '127857', '50867'],
-            '1172': ['50867']
-        };
+        // Les identifiants EB directement rattachés sont calculés depuis le référentiel Patrimoine (eb_direct_ids).
+
         let referentiel = [];
 
         let currentStep = 0; // 0 = Dashboard
@@ -363,7 +359,7 @@
             document.getElementById('f_element_bati_id').value = '';
             if(item.lib && item.ids) {
                 const libs = item.lib.split(';'), ids = item.ids.split(';');
-                const directIds = new Set(EB_DIRECT_BY_EQUIPMENT[String(item.code)] || []);
+                const directIds = new Set(String(item.eb_direct_ids || '').split(';').filter(Boolean));
                 const ebItems = libs.map((libText, index) => ({
                     label: libText,
                     id: String(ids[index] || ''),
